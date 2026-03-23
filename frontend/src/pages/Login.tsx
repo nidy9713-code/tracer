@@ -10,57 +10,57 @@ const Login: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const navigate = useNavigate();
 
+  console.log('Login Component Rendering');
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setError(null);
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error) setError(error.message);
-    else navigate('/profile');
+    try {
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) setError(error.message);
+      else navigate('/profile');
+    } catch (err: any) {
+      setError(err.message);
+    }
     setLoading(false);
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4">
-      <div className="max-w-md w-full bg-white rounded-2xl shadow-lg border p-8 space-y-6">
-        <h1 className="text-3xl font-bold text-center text-blue-600">Вход</h1>
-        <form onSubmit={handleLogin} className="space-y-4">
+    <div style={{ background: '#f3f4f6', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
+      <div style={{ background: 'white', padding: '40px', borderRadius: '16px', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)', maxWidth: '400px', width: '100%' }}>
+        <h1 style={{ textAlign: 'center', color: '#2563eb', marginBottom: '24px' }}>Вход</h1>
+        <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div>
-            <label className="block text-sm font-medium text-gray-700">Email</label>
-            <div className="mt-1 relative rounded-md shadow-sm">
-              <Mail className="absolute left-3 top-3 text-gray-400" size={18} />
-              <input
-                type="email"
-                required
-                className="block w-full pl-10 border rounded-lg p-2 focus:ring-blue-500 focus:border-blue-500"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-            </div>
+            <label style={{ display: 'block', fontSize: '14px', marginBottom: '4px' }}>Email</label>
+            <input
+              type="email"
+              required
+              style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #d1d5db' }}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700">Пароль</label>
-            <div className="mt-1 relative rounded-md shadow-sm">
-              <Lock className="absolute left-3 top-3 text-gray-400" size={18} />
-              <input
-                type="password"
-                required
-                className="block w-full pl-10 border rounded-lg p-2 focus:ring-blue-500 focus:border-blue-500"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
-            </div>
+            <label style={{ display: 'block', fontSize: '14px', marginBottom: '4px' }}>Пароль</label>
+            <input
+              type="password"
+              required
+              style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #d1d5db' }}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
           </div>
-          {error && <p className="text-red-600 text-sm">{error}</p>}
+          {error && <p style={{ color: '#dc2626', fontSize: '14px' }}>{error}</p>}
           <button
             disabled={loading}
-            className="w-full bg-blue-600 text-white rounded-lg p-3 font-semibold hover:bg-blue-700 transition-colors"
+            style={{ background: '#2563eb', color: 'white', padding: '12px', borderRadius: '8px', border: 'none', cursor: 'pointer' }}
           >
             {loading ? 'Вход...' : 'Войти'}
           </button>
         </form>
-        <p className="text-center text-sm text-gray-600">
-          Нет аккаунта? <Link to="/register" className="text-blue-600 hover:underline">Зарегистрироваться</Link>
+        <p style={{ textAlign: 'center', marginTop: '16px', fontSize: '14px' }}>
+          Нет аккаунта? <Link to="/register" style={{ color: '#2563eb' }}>Зарегистрироваться</Link>
         </p>
       </div>
     </div>
